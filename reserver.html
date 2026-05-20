@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visiter et Réserver - Agence de Voyage</title>
+    <link rel="stylesheet" href="reserver.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="service.html">Service</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="reserver.html" class="active">Réserver</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section" id="accueil">
+        <div class="hero-content">
+          <h1>Visitez des destinations incroyables</h1>
+          <p>
+            Explorez les lieux les plus magnifiques et découvrez de nouvelles
+            cultures !
+          </p>
+        </div>
+      </section>
+
+      <section class="destinations" id="visiter">
+        <h2>Nos destinations incontournables</h2>
+        <div class="destination-cards">
+          <div class="destination-card" onclick="showReservationForm('paris')">
+            <img src="paris.jpg" alt="Paris" />
+            <h3>Paris, France</h3>
+            <p>
+              La Ville Lumière vous accueille avec son art, son architecture et
+              sa gastronomie.
+            </p>
+          </div>
+
+          <div class="destination-card" onclick="showReservationForm('tokyo')">
+            <img src="tokyo.jpg" alt="Tokyo" />
+            <h3>Tokyo, Japon</h3>
+            <p>
+              Un mélange unique de modernité et de traditions anciennes à
+              découvrir absolument.
+            </p>
+          </div>
+
+          <div
+            class="destination-card"
+            onclick="showReservationForm('new-york')"
+          >
+            <img src="nyc.jpg" alt="New York" />
+            <h3>New York, USA</h3>
+            <p>
+              La ville qui ne dort jamais, avec son énergie débordante et ses
+              sites iconiques.
+            </p>
+          </div>
+
+          <div class="destination-card" onclick="showReservationForm('rome')">
+            <img src="rome.webp" alt="Rome" />
+            <h3>Rome, Italie</h3>
+            <p>
+              Un voyage dans l'histoire, entre monuments antiques et cuisine
+              italienne irrésistible.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="reservation-hero" id="reserver">
+        <h1>Réservez votre voyage de rêve</h1>
+        <p>
+          Choisissez votre destination et préparez-vous pour l'aventure de votre
+          vie !
+        </p>
+      </section>
+
+      <section
+        class="reservation-form-section"
+        id="reservation-form"
+        style="display: none"
+      >
+        <div class="form-container">
+          <h2>Formulaire de réservation</h2>
+          <form
+            class="reservation-form"
+            action="insert_reservation.php"
+            method="POST"
+            id="main-form"
+          >
+            <div class="form-group">
+              <label for="destination">Destination choisie</label>
+              <select id="destination" name="destination">
+                <option value="paris">Paris</option>
+                <option value="tokyo">Tokyo</option>
+                <option value="new-york">New York</option>
+                <option value="rome">Rome</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="departure-date">Date de départ</label>
+              <input
+                type="date"
+                id="departure-date"
+                name="departure_date"
+                required
+              />
+              <span class="error-msg" id="date-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="full-name">Nom complet</label>
+              <input
+                type="text"
+                id="full-name"
+                name="full_name"
+                placeholder="Entrez votre nom complet"
+                required
+              />
+              <span class="error-msg" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Adresse email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Entrez votre email"
+                required
+              />
+              <span class="error-msg" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="number-of-persons">Nombre de personnes</label>
+              <input
+                type="number"
+                id="number-of-persons"
+                name="number_persons"
+                min="1"
+                value="1"
+                required
+              />
+              <span class="error-msg" id="personnes-error"></span>
+            </div>
+
+            <div class="form-group">
+              <button type="submit" class="submit-btn" id="btn-submit">
+                Réserver maintenant
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="why-visit">
+        <h2>Pourquoi visiter ces destinations ?</h2>
+        <p>
+          Chacune de ces destinations offre une expérience unique, riche en
+          culture, en histoire et en divertissement. Que vous soyez à la
+          recherche de moments de détente, d'aventure ou de découvertes
+          culturelles, vous trouverez ce que vous cherchez dans ces villes
+          fascinantes.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RSI Travel - Tous droits réservés</p>
+    </footer>
+
+    <script>
+      function showReservationForm(destination) {
+        var formSection = document.getElementById("reservation-form");
+        formSection.style.display = "block";
+        document.getElementById("destination").value = destination;
+        formSection.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // El-JavaScript hna bech ya3mel double check 9bel ma y-sob fil PHP
+      document
+        .getElementById("main-form")
+        .addEventListener("submit", function (event) {
+          var date = document.getElementById("departure-date").value;
+          var nom = document.getElementById("full-name").value.trim();
+          var email = document.getElementById("email").value.trim();
+          var personnes = parseInt(
+            document.getElementById("number-of-persons").value
+          );
+          var isValid = true;
+
+          // Reset errors
+          document
+            .querySelectorAll(".error-msg")
+            .forEach((el) => (el.innerText = ""));
+          document
+            .querySelectorAll("input, select")
+            .forEach((el) => el.classList.remove("input-error"));
+
+          if (date === "") {
+            document.getElementById("date-error").innerText =
+              "Veuillez choisir une date.";
+            isValid = false;
+          }
+
+          if (nom.length > 30 || nom.length === 0) {
+            document.getElementById("name-error").innerText =
+              "Le nom doit contenir entre 1 et 30 caractères.";
+            isValid = false;
+          }
+
+          if (email === "") {
+            document.getElementById("email-error").innerText =
+              "Veuillez entrer un email valide.";
+            isValid = false;
+          }
+
+          if (isNaN(personnes) || personnes < 1) {
+            document.getElementById("personnes-error").innerText =
+              "Minimum 1 personne.";
+            isValid = false;
+          }
+
+          // Ken thamma ghalta, n-waqfou l-envoi direct
+          if (!isValid) {
+            event.preventDefault();
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact - Agence de Voyage</title>
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="service.html">Service</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="reserver.html">Réserver</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="contact-container">
+        <h1>Contactez-nous</h1>
+        <form id="contact-form" action="insert_contact.php" method="POST">
+          <div class="form-group">
+            <label for="name">Nom</label>
+            <input
+              type="text"
+              id="name"
+              name="nom"
+              placeholder="Ex: Ben Ali"
+              required
+            />
+            <span class="error-msg" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              placeholder="Ex: Mohamed"
+              required
+            />
+            <span class="error-msg" id="prenom-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="tel">Téléphone mobile</label>
+            <input
+              type="tel"
+              id="tel"
+              name="telephone"
+              placeholder="Ex: 22334455"
+              required
+            />
+            <span class="error-msg" id="tel-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Ex: mohamed@email.com"
+              required
+            />
+            <span class="error-msg" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Votre message ici..."
+              rows="4"
+              required
+            ></textarea>
+            <span class="error-msg" id="message-error"></span>
+          </div>
+
+          <button type="submit" id="btn-envoyer">Envoyer</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 RSI Travel - Tous droits réservés</p>
+    </footer>
+
+    <script>
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", function (event) {
+          var nom = document.getElementById("name").value.trim();
+          var prenom = document.getElementById("prenom").value.trim();
+          var tel = document.getElementById("tel").value.trim();
+          var isValid = true;
+
+          // Reset error messages
+          document
+            .querySelectorAll(".error-msg")
+            .forEach((el) => (el.innerText = ""));
+          document
+            .querySelectorAll("input, textarea")
+            .forEach((el) => el.classList.remove("input-error"));
+
+          // Validation Nom
+          if (nom.length > 20 || nom.length === 0) {
+            document.getElementById("name-error").innerText =
+              "Le nom doit contenir entre 1 et 20 caractères.";
+            document.getElementById("name").classList.add("input-error");
+            isValid = false;
+          }
+
+          // Validation Prénom
+          if (prenom.length > 20 || prenom.length === 0) {
+            document.getElementById("prenom-error").innerText =
+              "Le prénom doit contenir entre 1 et 20 caractères.";
+            document.getElementById("prenom").classList.add("input-error");
+            isValid = false;
+          }
+
+          // Validation Tel (8 chiffres)
+          if (tel.length !== 8 || isNaN(tel)) {
+            document.getElementById("tel-error").innerText =
+              "Le téléphone doit contenir exactement 8 chiffres.";
+            document.getElementById("tel").classList.add("input-error");
+            isValid = false;
+          }
+
+          // Ken thamma ghalta nwa9fu l-envoi direct
+          if (!isValid) {
+            event.preventDefault();
+          } else {
+            var btn = document.getElementById("btn-envoyer");
+            btn.innerText = "Envoi en cours...";
+            btn.style.opacity = "0.7";
+          }
+        });
+    </script>
+  </body>
+</html>

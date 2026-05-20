@@ -1,0 +1,107 @@
+/* Globals & Layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa; /* loun khafif raye7 */
+    color: #2c3e50;
+    line-height: 1.8; /* i-khalli el ktaba ariy7iyya fel qraya */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Nav */
+header {
+    background-color: #2c3e50;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #f5f6fa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #3498db;
+}
+
+/* Main Container - Article Style */
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+.article-content {
+    background-color: white;
+    padding: 40px 50px;
+    max-width: 800px; /* a7san width lil qraya */
+    margin: 40px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* Typography Correction (Salla7na el bug hna) */
+.article-content h1 {
+    color: #2c3e50;
+    font-size: 36px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 15px;
+}
+
+.article-content h2 {
+    color: #3498db; /* Loun azraq modern */
+    font-size: 24px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+.article-content p {
+    font-size: 16px;
+    color: #4b5563; /* loun rmedi ghameq mch a7war k7al, yreye7 el 3in */
+    margin-bottom: 20px;
+    text-align: justify; /* i-guedd el s-stour mel jnabet */
+}
+
+/* Responsive (Lil talifounat) */
+@media (max-width: 768px) {
+    .article-content {
+        padding: 25px 20px;
+        margin: 20px auto;
+    }
+    .article-content h1 {
+        font-size: 28px;
+    }
+}
+
+/* Footer Sticky */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
